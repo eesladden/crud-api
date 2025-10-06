@@ -113,14 +113,14 @@ public class UnusualAnimalService {
      * @return A message indicating success or failure
      */
     public String writeJson(UnusualAnimal animal) {
-        ObjectMapper mapper = new ObjectMapper();
+        ObjectMapper objectMapper = new ObjectMapper();
         try {
             // Convert object to JSON string and save to a file
-            mapper.writeValue(new File("animal.json"), animal);
-            return "JSON file created successfully!";
+            objectMapper.writeValue(new File("animal.json"), animal);
+            return "Animal written to JSON file successfull!";
         } catch (IOException e) {
             e.printStackTrace();
-            return "Error creating JSON file.";
+            return "Error writing to JSON file";
         }
     }
     /**
@@ -128,11 +128,11 @@ public class UnusualAnimalService {
      * @return The animal object read from the JSON file
      */
     public UnusualAnimal readJson() {
-        ObjectMapper mapper = new ObjectMapper();
+        ObjectMapper objectMapper = new ObjectMapper();
         UnusualAnimal animal = null;
         try {
             // Read JSON file and convert to object
-            animal = mapper.readValue(new File("animal.json"), UnusualAnimal.class);
+            animal = objectMapper.readValue(new File("animal.json"), UnusualAnimal.class);
         } catch (IOException e) {
             e.printStackTrace();
         }
