@@ -1,3 +1,5 @@
+package com.unusual_animals_crud_api.unusual_animals_crud_api.animal;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -15,18 +17,12 @@ public class UnusualAnimal {
     @Column(nullable = false)
     private String name;
 
-    @Column(nullable = false)
     private String family;
-
-    @Column(nullable = false)
     private String genus;
-
-    @Column(nullable = false)
     private String species;
-
     private String habitat;
     private String diet;
-
+    
     @Column(nullable = false)
     private String description;
 

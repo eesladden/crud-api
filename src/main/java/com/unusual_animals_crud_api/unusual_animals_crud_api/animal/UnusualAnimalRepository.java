@@ -1,3 +1,5 @@
+package com.unusual_animals_crud_api.unusual_animals_crud_api.animal;
+
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;

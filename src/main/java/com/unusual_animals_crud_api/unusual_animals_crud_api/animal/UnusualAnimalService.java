@@ -1,3 +1,5 @@
+package com.unusual_animals_crud_api.unusual_animals_crud_api.animal;
+
 import java.io.IOException;
 import java.io.File;
 
@@ -9,6 +11,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 @Service
 public class UnusualAnimalService {
+
     @Autowired
     private UnusualAnimalRepository unusualAnimalRepository;
 
@@ -25,8 +28,8 @@ public class UnusualAnimalService {
      * @param id The ID of the animal
      * @return The animal with the specified ID, or null if not found
      */
-    public UnusualAnimal getAnimalById(@PathVariable Long id) {
-        return unusualAnimalRepository.findById(id).orElse(null);
+    public UnusualAnimal getAnimalById(@PathVariable Long animalId) {
+        return unusualAnimalRepository.findById(animalId).orElse(null);
     }
     /**
      * Method to get animals by their name

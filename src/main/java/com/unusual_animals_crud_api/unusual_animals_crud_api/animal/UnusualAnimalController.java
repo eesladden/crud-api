@@ -1,3 +1,5 @@
+package com.unusual_animals_crud_api.unusual_animals_crud_api.animal;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
