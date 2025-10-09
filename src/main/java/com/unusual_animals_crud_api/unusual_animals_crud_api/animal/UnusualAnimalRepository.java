@@ -23,4 +23,7 @@ public interface UnusualAnimalRepository extends JpaRepository<UnusualAnimal, Lo
     @Query("SELECT a FROM UnusualAnimal a WHERE LOWER(a.habitat) LIKE 'river' OR LOWER(a.habitat) LIKE 'lake' OR LOWER(a.habitat) LIKE 'ocean' OR LOWER(a.habitat) LIKE 'sea' OR LOWER(a.habitat) LIKE 'pond' OR LOWER(a.habitat) LIKE 'freshwater' OR LOWER(a.habitat) LIKE 'saltwater'")
     List<UnusualAnimal> findAnimalsLivingInWater();
 
+    @Query("SELECT a FROM UnusualAnimal a WHERE LOWER(a.name) LIKE CONCAT('%', LOWER(:substring), '%')")
+    List<UnusualAnimal> findAnimalsByNameContainingIgnoreCase(String substring);
+
 }

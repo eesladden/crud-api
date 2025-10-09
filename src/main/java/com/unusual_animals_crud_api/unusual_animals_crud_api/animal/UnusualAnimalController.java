@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -38,8 +39,8 @@ public class UnusualAnimalController {
      * @param name The name of the unusual animal
      * @return List of unusual animals with the specified name
      */
-    @GetMapping("/animals/name/{name}")
-    public Object getAnimalsByName(@PathVariable String name) {
+    @GetMapping("/animals/name")
+    public Object getAnimalsByName(@RequestParam String name) {
         if (name != null && !name.isEmpty()) {
             return unusualAnimalService.getAnimalsByName(name);
         } else {
@@ -136,6 +137,15 @@ public class UnusualAnimalController {
     public ResponseEntity<Void> deleteAnimal(@PathVariable Long id) {
         unusualAnimalService.deleteAnimal(id);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+    }
+    /**
+     * Get unusual animals whose names contain a specific substring (non case sensitive)
+     * @param name The substring to search for
+     * @return List of unusual animals whose names contain the specified substring
+     */
+    @GetMapping("/animals/search")
+    public Object getAnimalsByNameContaining(@RequestParam String name) {
+        return unusualAnimalService.getAnimalsByNameContaining(name);
     }
     /**
      * Write an unusual animal to a JSON file

@@ -119,6 +119,14 @@ public class UnusualAnimalService {
         unusualAnimalRepository.deleteById(animalId);
     }
     /**
+     * Method to get animals whose names contain a specific substring (non case sensitive)
+     * @param substring The substring to search for
+     * @return List of animals whose names contain the specified substring
+     */
+    public Object getAnimalsByNameContaining(String substring) {
+        return unusualAnimalRepository.findAnimalsByNameContainingIgnoreCase(substring);
+    }
+    /**
      * Method to write an animal object to a JSON file
      * @param animal The animal object to be written to JSON
      * @return A message indicating success or failure
