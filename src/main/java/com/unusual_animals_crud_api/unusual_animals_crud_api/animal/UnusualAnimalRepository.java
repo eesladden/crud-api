@@ -12,6 +12,7 @@ public interface UnusualAnimalRepository extends JpaRepository<UnusualAnimal, Lo
     List<UnusualAnimal> getAnimalsByName(String name);
     List<UnusualAnimal> getAnimalsByFamily(String family);
     List<UnusualAnimal> getAnimalsByGenus(String genus);
+    List<UnusualAnimal> getAnimalsBySpecies(String species);
     List<UnusualAnimal> getAnimalsByHabitat(String habitat);
     List<UnusualAnimal> getAnimalsByDiet(String diet);
 

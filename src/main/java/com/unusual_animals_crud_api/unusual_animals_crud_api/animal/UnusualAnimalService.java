@@ -56,6 +56,14 @@ public class UnusualAnimalService {
         return unusualAnimalRepository.getAnimalsByGenus(genus);
     }
     /**
+     * Method to get animals by their species
+     * @param species The species of the animal
+     * @return List of animals with the specified species
+     */
+    public Object getAnimalsBySpecies(String species) {
+        return unusualAnimalRepository.getAnimalsBySpecies(species);
+    }
+    /**
      * Method to get animals by their habitat
      * @param habitat The habitat of the animal
      * @return List of animals with the specified habitat

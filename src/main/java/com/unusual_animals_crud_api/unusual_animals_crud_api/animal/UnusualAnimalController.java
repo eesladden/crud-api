@@ -9,7 +9,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -39,8 +38,8 @@ public class UnusualAnimalController {
      * @param name The name of the unusual animal
      * @return List of unusual animals with the specified name
      */
-    @GetMapping("/animals/name")
-    public Object getAnimalsByName(@RequestParam String name) {
+    @GetMapping("/animals/name/{name}")
+    public Object getAnimalsByName(@PathVariable String name) {
         if (name != null && !name.isEmpty()) {
             return unusualAnimalService.getAnimalsByName(name);
         } else {
@@ -55,6 +54,15 @@ public class UnusualAnimalController {
     @GetMapping("/animals/family/{family}")
     public Object getAnimalsByFamily(@PathVariable String family) {
         return unusualAnimalService.getAnimalsByFamily(family);
+    }
+    /**
+     * Get unusual animals by species
+     * @param species The species of the unusual animal
+     * @return List of unusual animals with the specified species
+     */
+    @GetMapping("/animals/species/{species}")
+    public Object getAnimalsBySpecies(@PathVariable String species) {
+        return unusualAnimalService.getAnimalsBySpecies(species);
     }
     /**
      * Get unusual animals by genus
