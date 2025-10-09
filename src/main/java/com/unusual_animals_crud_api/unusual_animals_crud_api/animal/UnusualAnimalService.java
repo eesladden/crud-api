@@ -77,7 +77,7 @@ public class UnusualAnimalService {
      * @return List of animals whose names start with the specified letter
      */
     public Object getAnimalsByNameStartingWith(String letter) {
-        return unusualAnimalRepository.findAnimalsByNameStartingWith(letter);
+        return unusualAnimalRepository.findAnimalsByNameStartingWithIgnoreCase(letter);
     }
     /**
      * Method to get animals that live in any body of water
