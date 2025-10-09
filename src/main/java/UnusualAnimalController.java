@@ -39,7 +39,11 @@ public class UnusualAnimalController {
      */
     @GetMapping("/animals/name")
     public Object getAnimalsByName(@RequestParam String name) {
-        return unusualAnimalService.getAnimalsByName(name);
+        if (name != null && !name.isEmpty()) {
+            return unusualAnimalService.getAnimalsByName(name);
+        } else {
+            return unusualAnimalService.getAllAnimals();
+        }
     }
     /**
      * Get unusual animals by family
