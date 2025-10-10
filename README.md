@@ -1,5 +1,7 @@
 # crud-api
-This is an individual assignment to help students practice building RESTful CRUD APIs.
+This is an individual assignment to help students practice building RESTful CRUD APIs. Click to watch my [demo](https://uncg-my.sharepoint.com/:v:/g/personal/eesladden_uncg_edu/ERdsKg5Oe8BCoBYHXwSHhh4BjslIi-ELQB4xWUIADSsj3Q?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=g371ah).
+
+Link: https://uncg-my.sharepoint.com/:v:/g/personal/eesladden_uncg_edu/ERdsKg5Oe8BCoBYHXwSHhh4BjslIi-ELQB4xWUIADSsj3Q?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=g371ah
 
 ### Version
 1.0.0
