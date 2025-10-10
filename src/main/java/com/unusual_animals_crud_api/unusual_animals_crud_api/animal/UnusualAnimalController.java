@@ -134,9 +134,9 @@ public class UnusualAnimalController {
      * @return Response entity with status
      */
     @DeleteMapping("/animals/{id}")
-    public ResponseEntity<Void> deleteAnimal(@PathVariable Long id) {
+    public Object deleteAnimal(@PathVariable Long id) {
         unusualAnimalService.deleteAnimal(id);
-        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+        return unusualAnimalService.getAllAnimals();
     }
     /**
      * Get unusual animals whose names contain a specific substring (non case sensitive)
