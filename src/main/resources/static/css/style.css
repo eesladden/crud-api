@@ -1,0 +1,50 @@
+/* Add your custom styles here */
+/*Fix colors so all text is easily readable against background colors*/
+body {
+    background-color: #f0f8ff; /* Alice Blue */
+    color: #000080; /* Navy */
+}
+h1, h2, h3, h4, h5, h6 {
+    color: #003366; /* Darker Blue */
+}
+.navbar {
+    background-color: #e6f2ff; /* Light Blue */
+}
+.nav-link {
+    color: #000080; /* Navy */
+}
+.nav-link:hover {
+    color: #0059b3; /* Medium Blue */
+}
+.btn-primary {
+    background-color: #004080; /* Dark Blue */
+    border-color: #004080; /* Dark Blue */
+}
+.btn-primary:hover {
+    background-color: #003366; /* Darker Blue */
+    border-color: #003366; /* Darker Blue */
+}
+.btn-danger {
+    background-color: #cc0000; /* Red */
+    border-color: #cc0000; /* Red */
+}
+.btn-danger:hover {
+    background-color: #990000; /* Darker Red */
+    border-color: #990000; /* Darker Red */
+}
+.table {
+    background-color: #ffffff; /* White */
+}
+.table th {
+    background-color: #cce6ff; /* Very Light Blue */
+}
+.table td, .table th {
+    border-color: #b3d1ff; /* Light Blue Border */
+}
+.form-control {
+    border-color: #b3d1ff; /* Light Blue Border */
+}
+.form-control:focus {
+    border-color: #004080; /* Dark Blue */
+    box-shadow: 0 0 5px rgba(0, 64, 128, 0.5); /* Dark Blue Shadow */
+}

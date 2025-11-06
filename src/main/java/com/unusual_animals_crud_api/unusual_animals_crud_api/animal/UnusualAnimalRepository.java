@@ -8,8 +8,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface UnusualAnimalRepository extends JpaRepository<UnusualAnimal, Long> {
-
-    List<UnusualAnimal> getAnimalsByName(String name);
+    
     List<UnusualAnimal> getAnimalsByFamily(String family);
     List<UnusualAnimal> getAnimalsByGenus(String genus);
     List<UnusualAnimal> getAnimalsBySpecies(String species);
@@ -26,4 +25,5 @@ public interface UnusualAnimalRepository extends JpaRepository<UnusualAnimal, Lo
     @Query("SELECT a FROM UnusualAnimal a WHERE LOWER(a.name) LIKE CONCAT('%', LOWER(:substring), '%')")
     List<UnusualAnimal> findAnimalsByNameContainingIgnoreCase(String substring);
 
+    
 }

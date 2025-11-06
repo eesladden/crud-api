@@ -22,6 +22,7 @@ public class UnusualAnimal {
     private String species;
     private String habitat;
     private String diet;
+    private String imagePath;
     
     @Column(nullable = false)
     private String description;
@@ -29,7 +30,7 @@ public class UnusualAnimal {
     public UnusualAnimal() {
     }
 
-    public UnusualAnimal(Long animalId, String name, String family, String genus, String species, String habitat, String diet, String description) {
+    public UnusualAnimal(Long animalId, String name, String family, String genus, String species, String habitat, String diet, String description, String imagePath) {
         this.animalId = animalId;
         this.name = name;
         this.family = family;
@@ -38,9 +39,10 @@ public class UnusualAnimal {
         this.habitat = habitat;
         this.diet = diet;
         this.description = description;
+        this.imagePath = imagePath;
     }
 
-    public UnusualAnimal(String name, String family, String genus, String species, String habitat, String diet, String description) {
+    public UnusualAnimal(String name, String family, String genus, String species, String habitat, String diet, String description, String imagePath) {
         this.name = name;
         this.family = family;
         this.genus = genus;
@@ -48,6 +50,7 @@ public class UnusualAnimal {
         this.habitat = habitat;
         this.diet = diet;
         this.description = description;
+        this.imagePath = imagePath;
     }
 
     public Long getAnimalId() {
@@ -112,5 +115,13 @@ public class UnusualAnimal {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public String getImagePath() {
+        return imagePath;
+    }
+
+    public void setImagePath(String imagePath) {
+        this.imagePath = imagePath;
     }
 }

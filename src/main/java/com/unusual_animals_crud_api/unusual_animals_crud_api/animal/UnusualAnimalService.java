@@ -1,19 +1,22 @@
 package com.unusual_animals_crud_api.unusual_animals_crud_api.animal;
 
-import java.io.IOException;
-import java.io.File;
-
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.PathVariable;
-
-import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.web.multipart.MultipartFile;
 
 @Service
 public class UnusualAnimalService {
 
     @Autowired
     private UnusualAnimalRepository unusualAnimalRepository;
+
+    private static final String UPLOAD_DIR = "src/main/resources/static/uploads/";
 
     /**
    * Method to get all animals
@@ -30,14 +33,6 @@ public class UnusualAnimalService {
      */
     public UnusualAnimal getAnimalById(@PathVariable Long animalId) {
         return unusualAnimalRepository.findById(animalId).orElse(null);
-    }
-    /**
-     * Method to get animals by their name
-     * @param name The name of the animal
-     * @return List of animals with the specified name
-     */
-    public Object getAnimalsByName(String name) {
-        return unusualAnimalRepository.getAnimalsByName(name);
     }
     /**
      * Method to save a new animal
@@ -99,16 +94,50 @@ public class UnusualAnimalService {
      * @param animal The animal to be added
      * @return The added animal
      */
-    public UnusualAnimal addAnimal(UnusualAnimal animal) {
-        return unusualAnimalRepository.save(animal);
+    public UnusualAnimal addAnimal(UnusualAnimal animal, MultipartFile imageFile) {
+        UnusualAnimal newAnimal = unusualAnimalRepository.save(animal);
+        String originalFileName = imageFile.getOriginalFilename();
+
+        try {
+            if (originalFileName != null && !originalFileName.contains(".")) {
+                String fileExtension = originalFileName.substring(originalFileName.lastIndexOf("."));
+                String fileName = String.valueOf(newAnimal.getAnimalId()) + "." + fileExtension;
+                Path filePath = Paths.get(UPLOAD_DIR + fileName);
+
+                InputStream inputStream = imageFile.getInputStream();
+
+                Files.createDirectories(Paths.get(UPLOAD_DIR));
+                Files.copy(inputStream, filePath, StandardCopyOption.REPLACE_EXISTING);
+                newAnimal.setImagePath(fileName);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return newAnimal;
     }
     /**
      * Method to update an existing animal
-     * @param animalId The ID of the animal to be updated
+     * @param id The ID of the animal to be updated
      * @param animal The updated animal data
-     * @return The updated animal
      */
-    public UnusualAnimal updateAnimal(Long animalId, UnusualAnimal animal) {
+    public UnusualAnimal updateAnimal(Long id, UnusualAnimal animal, MultipartFile imageFile) {
+        String originalFileName = imageFile.getOriginalFilename();
+        
+        try {
+            if (originalFileName != null && !originalFileName.contains(".")) {
+                String fileExtension = originalFileName.substring(originalFileName.lastIndexOf("."));
+                String fileName = String.valueOf(animal.getAnimalId()) + "." + fileExtension;
+                Path filePath = Paths.get(UPLOAD_DIR + fileName);
+
+                InputStream inputStream = imageFile.getInputStream();
+
+                Files.createDirectories(Paths.get(UPLOAD_DIR));
+                Files.copy(inputStream, filePath, StandardCopyOption.REPLACE_EXISTING);
+                animal.setImagePath(fileName);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
         return unusualAnimalRepository.save(animal);
     }
     /**
@@ -125,36 +154,5 @@ public class UnusualAnimalService {
      */
     public Object getAnimalsByNameContaining(String substring) {
         return unusualAnimalRepository.findAnimalsByNameContainingIgnoreCase(substring);
-    }
-    /**
-     * Method to write an animal object to a JSON file
-     * @param animal The animal object to be written to JSON
-     * @return A message indicating success or failure
-     */
-    public String writeJson(UnusualAnimal animal) {
-        ObjectMapper objectMapper = new ObjectMapper();
-        try {
-            // Convert object to JSON string and save to a file
-            objectMapper.writeValue(new File("animal.json"), animal);
-            return "Animal written to JSON file successfull!";
-        } catch (IOException e) {
-            e.printStackTrace();
-            return "Error writing to JSON file";
-        }
-    }
-    /**
-     * Method to read an animal object from a JSON file
-     * @return The animal object read from the JSON file
-     */
-    public UnusualAnimal readJson() {
-        ObjectMapper objectMapper = new ObjectMapper();
-        UnusualAnimal animal = null;
-        try {
-            // Read JSON file and convert to object
-            animal = objectMapper.readValue(new File("animal.json"), UnusualAnimal.class);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        return animal;
     }
 }
