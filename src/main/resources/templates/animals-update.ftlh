@@ -21,7 +21,7 @@
                         <a class="nav-link" href="/animals">Gallery</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="/animals/create">Add Animal</a>
+                        <a class="nav-link" href="/animals/createForm">Add Animal</a>
                     </li>
                 </ul>
             </div>
@@ -30,11 +30,8 @@
     <!-- Animal Update Form Section -->
     <div class="container mt-5">
         <h1 class="mb-4">Update Animal Information</h1>
-        <form action="/animals/${animal.animalId?c}" method="post" enctype="multipart/form-data">
-            <div class="mb-3">
-                <label for="id" class="form-label">Animal ID</label>
-                <input type="text" class="form-control" id="id" name="id" value="${animal.animalId?c}" readonly>
-            </div>
+        <form action="/animals/update/${animal.animalId?c}" method="post" enctype="multipart/form-data">
+            <input type="hidden" id="id" name="id" value="${animal.animalId?c}">
             <div class="mb-3">
                 <label for="name" class="form-label">Name</label>
                 <input type="text" class="form-control" id="name" name="name" value="${animal.name}" required>

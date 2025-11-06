@@ -35,47 +35,7 @@ public class UnusualAnimalService {
         return unusualAnimalRepository.findById(animalId).orElse(null);
     }
     /**
-     * Method to save a new animal
-     * @param animal The animal to be saved
-     * @return The saved animal
-     */
-    public Object getAnimalsByFamily(String family) {
-        return unusualAnimalRepository.getAnimalsByFamily(family);
-    }
-    /**
-     * Method to get animals by their genus
-     * @param genus The genus of the animal
-     * @return List of animals with the specified genus
-     */
-    public Object getAnimalsByGenus(String genus) {
-        return unusualAnimalRepository.getAnimalsByGenus(genus);
-    }
-    /**
-     * Method to get animals by their species
-     * @param species The species of the animal
-     * @return List of animals with the specified species
-     */
-    public Object getAnimalsBySpecies(String species) {
-        return unusualAnimalRepository.getAnimalsBySpecies(species);
-    }
-    /**
-     * Method to get animals by their habitat
-     * @param habitat The habitat of the animal
-     * @return List of animals with the specified habitat
-     */
-    public Object getAnimalsByHabitat(String habitat) {
-        return unusualAnimalRepository.getAnimalsByHabitat(habitat);
-    }
-    /**
-     * Method to get animals by their diet
-     * @param diet The diet of the animal
-     * @return List of animals with the specified diet
-     */
-    public Object getAnimalsByDiet(String diet) {
-        return unusualAnimalRepository.getAnimalsByDiet(diet);
-    }
-    /**
-     * Method to get animals whose names start with a specific letter
+     * Method to get animals whose names start with a specific letter (non case sensitive)
      * @param letter The starting letter
      * @return List of animals whose names start with the specified letter
      */
@@ -92,6 +52,7 @@ public class UnusualAnimalService {
     /**
      * Method to add a new animal
      * @param animal The animal to be added
+     * @param imageFile The image file of the animal
      * @return The added animal
      */
     public UnusualAnimal addAnimal(UnusualAnimal animal, MultipartFile imageFile) {
@@ -99,9 +60,9 @@ public class UnusualAnimalService {
         String originalFileName = imageFile.getOriginalFilename();
 
         try {
-            if (originalFileName != null && !originalFileName.contains(".")) {
+            if (originalFileName != null && originalFileName.contains(".")) {
                 String fileExtension = originalFileName.substring(originalFileName.lastIndexOf("."));
-                String fileName = String.valueOf(newAnimal.getAnimalId()) + "." + fileExtension;
+                String fileName = String.valueOf(newAnimal.getAnimalId()) + fileExtension;
                 Path filePath = Paths.get(UPLOAD_DIR + fileName);
 
                 InputStream inputStream = imageFile.getInputStream();
@@ -113,20 +74,22 @@ public class UnusualAnimalService {
         } catch (Exception e) {
             e.printStackTrace();
         }
-        return newAnimal;
+        return unusualAnimalRepository.save(newAnimal);
     }
     /**
      * Method to update an existing animal
      * @param id The ID of the animal to be updated
      * @param animal The updated animal data
+     * @param imageFile The image file of the animal
      */
-    public UnusualAnimal updateAnimal(Long id, UnusualAnimal animal, MultipartFile imageFile) {
+    public UnusualAnimal updateAnimal(Long animalId, UnusualAnimal animal, MultipartFile imageFile) {
+        animal.setAnimalId(animalId);
         String originalFileName = imageFile.getOriginalFilename();
         
         try {
-            if (originalFileName != null && !originalFileName.contains(".")) {
+            if (originalFileName != null && originalFileName.contains(".")) {
                 String fileExtension = originalFileName.substring(originalFileName.lastIndexOf("."));
-                String fileName = String.valueOf(animal.getAnimalId()) + "." + fileExtension;
+                String fileName = String.valueOf(animalId) + fileExtension;
                 Path filePath = Paths.get(UPLOAD_DIR + fileName);
 
                 InputStream inputStream = imageFile.getInputStream();

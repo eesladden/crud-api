@@ -22,16 +22,29 @@
                         <a class="nav-link active" href="/animals">Gallery</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="/animals/create">Add Animal</a>
+                        <a class="nav-link" href="/animals/createForm">Add Animal</a>
                     </li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <!-- Animals List Section -->
     <div class="container mt-5">
         <h1 class="mb-4">Unusual Animal Gallery</h1>
+        <!-- Search Bar -->
+        <form class="d-flex mb-4" method="get" action="/animals/search?name=${search!}">
+            <input class="form-control me-2" type="search" name="name" placeholder="Search by name" aria-label="Search" value="${search!}">
+            <button class="btn btn-outline-success" type="submit">Search</button>
+        </form>
+        <!--letter search and animals living in water button should be side by side-->
+        <div class="d-flex mb-4">
+            <form class="d-flex" method="get" action="/animals/letter?letter=${letter!}">
+                <input class="form-control me-2" type="search" name="letter" placeholder="Filter by starting letter" aria-label="Filter by starting letter" value="${letter!}" style="width: 200px;">
+                <button class="btn btn-outline-primary" type="submit">Filter</button>
+            </form>
+            <a href="/animals/living-in-water" class="btn btn-info ms-3">Animals Living in Water</a>
+        </div>
+        <!-- Animals List Section -->
         <div class="row">
             <#list animalsList as animal>
             <div class="col-md-4 mb-4">

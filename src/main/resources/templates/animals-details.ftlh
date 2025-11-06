@@ -21,7 +21,7 @@
                         <a class="nav-link" href="/animals">Gallery</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="/animals/create">Add Animal</a>
+                        <a class="nav-link" href="/animals/createForm">Add Animal</a>
                     </li>
                 </ul>
             </div>
@@ -29,7 +29,7 @@
     </nav>
     <!-- Update Button -->
     <div class="container mt-3">
-        <a href="/animals/update/${animal.animalId?c}" class="btn btn-primary">Update Animal Info</a>
+        <a href="/animals/updateForm/${animal.animalId?c}" class="btn btn-primary">Update Animal Info</a>
     </div>
     <!-- Delete Button -->
     <div class="container mt-3">
@@ -50,7 +50,7 @@
                 <p><strong>Description:</strong> ${animal.description}</p>
             </div>
             <div class="col-md-6">
-                <img src="/uploads/${(animal.imagePath)!'image-not-found.png'}" alt="${animal.name}" class="img-fluid rounded" style="width: 100%; height: auto; object-fit: cover;">
+                <img src="/uploads/${(animal.imagePath)!'image-not-found.png'}" alt="${animal.name}" class="img-fluid rounded" style="width: 500px; height: auto; object-fit: cover;">
             </div>
         </div>
     </div>

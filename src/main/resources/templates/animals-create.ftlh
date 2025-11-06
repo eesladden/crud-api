@@ -21,7 +21,7 @@
                         <a class="nav-link" href="/animals">Gallery</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="/animals/create">Add Animal</a>
+                        <a class="nav-link" href="/animals/createForm">Add Animal</a>
                     </li>
                 </ul>
             </div>
